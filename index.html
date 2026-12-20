@@ -694,8 +694,11 @@ body[data-theme="ppt"] {
 #s-m2 button.k-me{border:0;text-align:left;font:700 23px/1.4 var(--ch-font)}
 #s-m2 button.k-me:after{content:"복사";margin-left:14px;padding-left:12px;border-left:1px solid #92a9fa;font-size:18px}
 #s-m2 button.k-me:hover{background:#1c3491}
-#s-progress .ch-poll-opt{font-size:24px;min-height:52px;padding-block:9px}
-#s-progress .ch-poll-row{margin-top:8px}
+/* 47쪽: 선택지 5개와 실시간 줄이 쪽 번호에 닿지 않게 줄 높이를 줄인다 */
+#s-progress .ch-poll-opt{font-size:23px;min-height:50px;padding-block:6px}
+#s-progress .ch-poll-minus{min-height:50px;min-width:56px}
+#s-progress .ch-poll-list{gap:8px}
+#s-progress .ch-poll-row{margin-top:0}
 #s-end .chapterBody p:not(.vc-kick){font-size:27px}
 #s-prompt h2{font-size:44px;margin-bottom:24px;line-height:1.25}
 #s-prompt h2 em{color:var(--mint);font-style:normal}
@@ -794,11 +797,11 @@ html:not(.ch-live-student) .studio{margin-left:32px}
 <p class="vc-kick">AI의 발전 속도</p><h2>AI가 해내는 작업의 길이는 어떻게 달라졌을까?</h2>
 <p class="vc-out-sub">METR 연구에서 AI가 성공률 50%로 해낸 과제의 길이를 사람이 걸린 시간으로 나타냈어요.</p>
 <div class="calc growth" data-let="t=k*7; m=5*pow(2,k)">
-<p>7개월마다 두 배가 된다고 가정한 예시</p>
+<p>5분짜리 과제에서 시작해 7개월마다 두 배가 된다면?</p>
 <svg viewBox="0 0 1100 142" aria-label="5분에서 80분까지 두 배씩 늘어나는 예시"><rect x="0" y="28" width="1080" height="62" fill="#dbe4ef" rx="13"/><rect x="0" y="28" width="67.5" height="62" rx="13" fill="#087763" data-attr="width: m*13.5"/><text x="0" y="130" font-size="23" fill="#455671">0분</text><text x="1080" y="130" font-size="23" text-anchor="end" fill="#455671">80분</text></svg>
-<div class="growControls"><p><output data-expr="t"></output>개월 후　<output data-expr="m"></output>분 분량</p><input type="range" name="k" min="0" max="4" value="0" step="1" data-play="8" aria-label="7개월씩 늘리기"></div></div>
+<div class="growControls"><p><output data-expr="t"></output>개월 뒤　<output data-expr="m"></output>분짜리 과제</p><input type="range" name="k" min="0" max="4" value="0" step="1" data-play="8" aria-label="7개월씩 늘리기"></div></div>
 <p class="vc-line">길고 복잡한 과제도 해낸다면, 답은 언제나 맞을까요?</p>
-<p class="vc-refs"><a class="pill" href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener">METR 2025 연구</a><small>일부 소프트웨어 과제에서 관찰한 과거 추세예요. 미래를 예측한 수치는 아닙니다.</small></p>
+<p class="vc-refs"><a class="pill" href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener">METR 2025 연구</a><small>실제 측정: 2023년 GPT-4는 몇 분, 2025년 초 모델은 약 1시간짜리 과제. 미래 예측은 아니에요.</small></p>
 </section>
 
 <section class="slide chapter vc-dark" id="s-ch1" data-sec="AI의 발전과 판단" data-title="별을 숫자로 읽는 AI">
@@ -1006,12 +1009,12 @@ update();
   <h2>AI와 연습한 뒤, 혼자 시험을 보면?</h2>
   <p class="vc-out-sub">튀르키예 고교 수학 실험　약 1,000명 참여　각 평가에서 교과서와 노트만 사용한 집단을 100으로 설정</p>
   <div class="calc">
-    <div class="reveal vc-out" data-name="g" data-stops="시작|교과서|답 주는 AI|힌트 주는 AI">
+    <div class="reveal vc-out" data-name="g" data-stops="시작|교과서|일반 AI|힌트 주는 AI" data-veil="막대를 움직여 하나씩 열어 봐요">
       <div class="veil">
-        <svg viewBox="0 0 650 380" aria-label="교과서, 답을 주는 AI, 힌트만 주는 튜터를 쓴 반의 연습 점수와 시험 점수 막대">
+        <svg viewBox="0 0 650 380" aria-label="교과서, 일반 AI, 힌트 주는 AI를 쓴 집단의 연습 점수와 시험 점수 막대">
           <line x1="20" y1="320" x2="640" y2="320" stroke="#7D8EAC" stroke-width="3"/>
           <line x1="20" y1="200" x2="640" y2="200" stroke="#7D8EAC" stroke-width="2" stroke-dasharray="8 8"/>
-          <text x="636" y="190" font-size="20" fill="#465974" text-anchor="end">교과서 반 = 100</text>
+          <text x="636" y="190" font-size="20" fill="#465974" text-anchor="end">교과서 집단 = 100</text>
           <rect x="40" width="80" fill="#7D8EAC" y="320" height="0" data-attr="height: g >= 1 ? 120 : 0; y: g >= 1 ? 200 : 320"/>
           <rect x="130" width="80" fill="#C64532" y="320" height="0" data-attr="height: g >= 2 ? 177.6 : 0; y: g >= 2 ? 142.4 : 320"/>
           <rect x="220" width="80" fill="#067565" y="320" height="0" data-attr="height: g >= 3 ? 272.4 : 0; y: g >= 3 ? 47.6 : 320"/>
@@ -1028,10 +1031,10 @@ update();
       </div>
       <div class="vc-out-note">
         <div class="ch-stops"></div>
-        <p data-only="0">막대를 밀어 세 반의 점수를 견줘 보자.</p>
-        <p data-at="1"><span class="vc-key" style="background:#7D8EAC"></span><b>교과서·노트</b>만 쓴 반이 기준이다.</p>
+        <p data-only="0">막대를 밀어 세 집단의 점수를 비교해 봐요.</p>
+        <p data-at="1"><span class="vc-key" style="background:#7D8EAC"></span><b>교과서·노트</b>만 쓴 집단이 기준이에요.</p>
         <p data-at="2"><span class="vc-key" style="background:#C64532"></span><b>일반 AI</b>를 쓴 집단은 기준보다 연습 점수가 48% 높았고, 혼자 본 시험 점수는 17% 낮았어요.</p>
-        <p data-at="3"><span class="vc-key" style="background:#067565"></span><b>힌트 중심 AI</b>를 쓴 집단의 시험 점수는 기준과 통계적으로 뚜렷한 차이가 없었어요.</p>
+        <p data-at="3"><span class="vc-key" style="background:#067565"></span><b>힌트 주는 AI</b>를 쓴 집단의 시험 점수는 기준과 통계적으로 뚜렷한 차이가 없었어요.</p>
         <p class="vc-say" data-only="3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/" target="_blank" rel="noopener">Bastani 외 연구 원문</a></p>
       </div>
     </div>
@@ -1047,7 +1050,7 @@ update();
       <div class="vc-card step"><p>시간표를 외우는 대신 <mark>시간표를 찾는 곳</mark>을 기억하는 것도 한 예예요.</p></div>
       <div class="vc-card step"><p>AI가 짠 코드를 그대로 썼어요. 오류가 나면 어떤 부분을 먼저 살펴볼까요?</p></div>
     </div>
-    <div class="video" data-youtube="https://www.youtube.com/watch?v=0l91GSBzTrI"></div>
+    <div class="video" data-youtube="https://www.youtube.com/watch?v=0l91GSBzTrI" data-title="지능 외주화의 심리적 부작용" data-newtab></div>
   </div>
 </section>
 
@@ -1064,7 +1067,7 @@ update();
   </div>
   <div class="vc-learn-foot">
     <p class="vc-line" style="margin:0">“정답은 잠깐 기다려 줘. 내가 직접 고쳐 볼게.”</p>
-    <a class="link-card" href="https://www.youtube.com/watch?v=gE1oYwcFywg">영상 보기<small>슬라이드 영상(유튜브)</small></a>
+    <a class="link-card" href="https://www.youtube.com/watch?v=gE1oYwcFywg">영상 보기<small>오픈AI 연구원의 AI 학습법(토크아이티)</small></a>
   </div>
 </section>
 
@@ -1096,14 +1099,14 @@ update();
   <div class="sort" data-ai="분류 카드와 이유">
     <div class="bin" data-bin="ai"><h3>AI에게 시킬 것</h3></div>
     <div class="bin" data-bin="me"><h3>사람이 맡을 것</h3></div>
-    <span data-bin="ai" data-why="규칙이 분명한 일은 AI가 빠르다." data-hint="규칙이 정해져 있는 일인지 보자.">코딩 규칙·형식 맞추기</span>
-    <span data-bin="me" data-why="무엇을 만들지는 만드는 사람의 취향과 철학에서 나온다." data-hint="이것을 정하는 사람이 앱의 주인이다.">무엇을 만들지 정하기</span>
-    <span data-bin="ai" data-why="초안은 AI가 빠르게 만들고 사람이 고친다." data-hint="처음 모양을 빠르게 만드는 일이다.">초안 만들기</span>
-    <span data-bin="me" data-why="교실의 불편함은 그 자리에 있는 사람만 안다." data-hint="AI에게는 이 데이터가 없다.">현장의 필요 찾기</span>
-    <span data-bin="ai" data-why="같은 일을 되풀이하는 것은 AI가 지치지 않고 한다." data-hint="똑같은 일을 여러 번 하는 일이다.">반복 작업</span>
-    <span data-bin="me" data-why="AI 답은 그럴듯하게 틀릴 수 있어 사람이 확인한다." data-hint="할루시네이션을 떠올려 보자.">결과 검증하기</span>
-    <span data-bin="ai" data-why="경우의 수를 넓게 뒤지는 것이 AI의 무기다." data-hint="넓이와 스케일을 떠올려 보자.">여러 초안 제안하기</span>
-    <span data-bin="me" data-why="개인정보처럼 맡기지 않을 것은 사람이 정한다." data-hint="개인정보를 떠올려 보자.">무엇을 안 시킬지 정하기</span>
+    <span data-bin="ai" data-why="규칙이 분명한 일은 AI가 빨라요." data-hint="규칙이 정해져 있는 일인지 살펴봐요.">코딩 규칙·형식 맞추기</span>
+    <span data-bin="me" data-why="무엇을 만들지는 만드는 사람의 취향과 철학에서 나와요." data-hint="이것을 정하는 사람이 앱의 주인이에요.">무엇을 만들지 정하기</span>
+    <span data-bin="ai" data-why="초안은 AI가 빠르게 만들고 사람이 고쳐요." data-hint="처음 모양을 빠르게 만드는 일이에요.">초안 만들기</span>
+    <span data-bin="me" data-why="교실의 불편함은 그 자리에 있는 사람만 알아요." data-hint="AI에게는 이 데이터가 없어요.">현장의 필요 찾기</span>
+    <span data-bin="ai" data-why="같은 일을 되풀이하는 것은 AI가 지치지 않고 해요." data-hint="똑같은 일을 여러 번 하는 일이에요.">반복 작업</span>
+    <span data-bin="me" data-why="AI 답은 그럴듯하게 틀릴 수 있어서 사람이 확인해요." data-hint="할루시네이션을 떠올려 봐요.">결과 검증하기</span>
+    <span data-bin="ai" data-why="여러 가능성을 넓게 살펴보는 일은 AI가 잘해요." data-hint="AI는 한 번에 여러 개를 빨리 만들 수 있어요.">여러 초안 제안하기</span>
+    <span data-bin="me" data-why="개인정보처럼 맡기지 않을 것은 사람이 정해요." data-hint="개인정보를 떠올려 봐요.">무엇을 안 시킬지 정하기</span>
   </div>
 </section>
 
@@ -1114,7 +1117,7 @@ update();
     <div class="vc-chat">
       <p class="vc-me">우리 반 시간표를 보여 주는 웹페이지 만들어 줘</p>
       <div class="vc-ai-wrap step">
-        <p class="vc-ai">월요일 2교시를 수학으로 표시했어요.</p>
+        <p class="vc-ai">우리 반 시간표를 만들었어요.</p>
         <table class="vc-tt" data-ai="예시 시간표">
           <thead><tr><th></th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th></tr></thead>
           <tbody>
@@ -1140,7 +1143,7 @@ update();
   <div class="reveal" data-name="k" data-stops="시작|장벽|AI와 제작|직접 검증">
     <div class="ideaScene" data-only="0">
       <div><p class="ideaIndex">01　불편을 발견해요</p>
-      <h2>오늘도 또<br><em>체육복</em>을 놓쳤다!</h2>
+      <h2>오늘도<br><em>체육복</em>을 두고 왔다!</h2>
       <p>등교 전에 그날 필요한 준비물만<br>딱 보여 주는 앱이 있다면 어떨까요?</p></div>
       <div class="ideaPic" role="img" aria-label="열린 책가방 옆에 놓인 체육복을 보고 아이디어가 떠오른 컴퓨터"></div>
     </div>
@@ -1180,12 +1183,12 @@ update();
 </section>
 
 <section class="slide" id="s-local" data-sec="아이디어 찾기" data-title="매일 겪는 불편에서 앱 아이디어를 찾아요">
-  <p class="vc-kick">그래서 우리가 만듭니다</p>
+  <p class="vc-kick">그래서 우리가 만들어요</p>
   <h2>매일 겪는 불편에서 앱 아이디어를 찾아요</h2>
   <div class="vc-g3 vc-local" data-stagger=".12">
     <div class="vc-card" data-anim="fade-up"><h3>어떤 순간에?</h3><p>이동 수업 직전마다 교실을 찾느라 시간이 걸려요.</p></div>
     <div class="vc-card" data-anim="fade-up"><h3>누구에게?</h3><p>다음 수업이 어디인지 자주 헷갈리는 나에게 필요해요.</p></div>
-    <div class="vc-card" data-anim="fade-up"><h3>어떤 기능이?</h3><p>요일을 누르면 다음 수업의 교실을 크게 보여 줘요.</p></div>
+    <div class="vc-card" data-anim="fade-up"><h3>어떤 기능이?</h3><p>지금 시각에 맞춰 다음 수업의 교실을 크게 보여 줘요.</p></div>
   </div>
   <p class="vc-apps-h">선생님들이 만든 앱도 살펴보세요</p>
   <div class="vc-apps">
@@ -1198,7 +1201,7 @@ update();
 </section>
 
 <section class="slide" id="s-three" data-sec="아이디어 찾기" data-title="나 한 명만 쓰는 앱도 괜찮을까?">
-<p class="vc-kick">아이디어 고르기</p><h2>나 한 명만 쓰는 앱도 괜찮을까?</h2><div class="vc-g3 vc-share"><div class="vc-card"><h3><span class="vc-n">01</span>내 취향</h3><p>나는 복잡한 시간표보다 다음 수업 하나가 크게 보이면 좋겠어요.</p></div><div class="vc-card step"><h3><span class="vc-n">02</span>나만 아는 상황</h3><p>우리 반은 목요일에만 실험실로 가요. 이 규칙은 우리가 알려 줘야 해요.</p></div><div class="vc-card step"><h3><span class="vc-n">03</span>나만의 앱</h3><p>나부터 써 보고 불편할 때마다 조금씩 고쳐요. 이렇게 오래 곁에 두는 앱을 반려 소프트웨어라고도 해요.</p></div></div>
+<p class="vc-kick">아이디어 고르기</p><h2>나 한 명만 쓰는 앱도 괜찮을까?</h2><div class="vc-g3 vc-share"><div class="vc-card"><h3><span class="vc-n">01</span>내 취향</h3><p>나는 복잡한 시간표보다 다음 수업 하나가 크게 보이면 좋겠어요.</p></div><div class="vc-card step"><h3><span class="vc-n">02</span>우리만 아는 상황</h3><p>우리 반은 목요일에만 실험실로 가요. 이 규칙은 우리가 알려 줘야 해요.</p></div><div class="vc-card step"><h3><span class="vc-n">03</span>나만의 앱</h3><p>나부터 써 보고 불편할 때마다 조금씩 고쳐요. 이렇게 오래 곁에 두는 앱을 반려 소프트웨어라고도 해요.</p></div></div>
 </section>
 
 <section class="slide chapter vc-dark" id="s-ch2" data-sec="앱 탐색" data-title="학생과 선생님이 만든 앱 탐색">
@@ -1650,7 +1653,7 @@ update();
         <tr><th>6</th><td>정보</td><td>음악</td><td>사회</td><td>체육</td><td>수학</td></tr>
         <tr><th>7</th><td>창체</td><td>진로</td><td class="k-bad">자율</td><td>한국사</td><td>창체</td></tr>
       </table>
-      <p class="k-frame-cap">4~7교시만 보임 · 수요일은 6교시까지</p>
+      <p class="k-frame-cap">4~7교시만 보임 · 과목 이름은 줄여 씀 · 수요일은 6교시까지</p>
     </div>
     <div>
       <p class="k-q1-ask">요청에 없던 '자율'이 수요일 7교시에 들어 있어요. 어떻게 할까요?</p>
@@ -2559,6 +2562,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   render();
+
+  // 다른 사이트에서 재생을 막아 둔 영상(data-newtab)은 어디서 열든 유튜브 새 탭으로 연다.
+  for (const box of list('.video[data-newtab]')) box.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    window.open(box.dataset.youtube, '_blank', 'noopener');
+    const note = box.querySelector('.ch-video-note');
+    if (note) note.textContent = '새 탭에서 열었어요.';
+  }, true);
 
   // 로컬 파일로 발표하거나 클립보드 권한이 꺼져 있어도 문장을 선택할 수 있다.
   const message = document.createElement('div');
